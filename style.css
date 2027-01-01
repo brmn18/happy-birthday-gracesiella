@@ -257,7 +257,7 @@ section h2 {
   width: 100%; aspect-ratio: 4/5; object-fit: cover; cursor: pointer;
   border-radius: 16px; border: none;
   box-shadow: 0 8px 24px rgba(156,61,107,.18);
-  filter: blur(0.35px) saturate(.9) brightness(1.03);   /* soft preview */
+  filter: saturate(.9) brightness(1.03);   /* soft preview */
   transition: filter .4s ease, box-shadow .4s ease;
 }
 .gallery img { aspect-ratio: 3/4; }
