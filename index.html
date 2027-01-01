@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, My Love</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Passcode gate -->
+  <div id="gate">
+    <p class="eyebrow">A little surprise</p>
+    <h1>For my favorite girl</h1>
+    <p class="gate-sub">Enter the date that made the world brighter</p>
+    <input id="passInput" type="text" inputmode="numeric" maxlength="8" placeholder="• • • •" autocomplete="off">
+    <button class="btn" id="enterBtn">Open</button>
+    <div id="hint"></div>
+  </div>
+
+  <main id="site" style="display:none">
+    <header class="hero">
+      <p class="eyebrow">Happy 21st Birthday</p>
+      <h1>Happy Birthday, Gracesiella!</h1>
+      <p class="lead">I made this just for you. Take your time and enjoy every part of it.</p>
+    </header>
+
+    <section>
+      <h2>Make a Wish</h2>
+      <p class="caption">Here's the chocolate strawberry cake that you wished for!</p>
+      <p class="caption">Tap the flames, or blow them out all at once.</p>
+      <div class="cake" id="cake">
+        <div class="body"></div>
+        <div class="lid"></div>
+
+        <!-- chocolate drips: left = position, height = how far it runs down -->
+        <span class="drip" style="left:13px;height:46px"></span>
+        <span class="drip" style="left:37px;height:26px"></span>
+        <span class="drip" style="left:59px;height:72px"></span>
+        <span class="drip" style="left:89px;height:34px"></span>
+        <span class="drip" style="left:117px;height:58px"></span>
+        <span class="drip" style="left:145px;height:22px"></span>
+        <span class="drip" style="left:173px;height:64px"></span>
+        <span class="drip" style="left:201px;height:40px"></span>
+        <span class="drip" style="left:229px;height:28px"></span>
+        <span class="drip" style="left:255px;height:78px"></span>
+        <span class="drip" style="left:283px;height:36px"></span>
+        <span class="drip" style="left:300px;height:52px"></span>
+
+        <!-- strawberry drawings (defined once, reused below) -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <!-- whole strawberry with a chocolate-dipped top -->
+            <symbol id="berry-dipped" viewBox="0 0 60 70">
+              <path d="M30 66 C12 54 4 40 6 26 C8 14 18 8 30 16 C42 8 52 14 54 26 C56 40 48 54 30 66Z" fill="#e0384f"/>
+              <g fill="#ffe9a0">
+                <ellipse cx="24" cy="56" rx="1.2" ry="1.7"/><ellipse cx="36" cy="56" rx="1.2" ry="1.7"/>
+                <ellipse cx="18" cy="48" rx="1.2" ry="1.7"/><ellipse cx="30" cy="50" rx="1.2" ry="1.7"/>
+                <ellipse cx="42" cy="48" rx="1.2" ry="1.7"/>
+              </g>
+              <path d="M6 28 C6 20 16 14 30 17 C44 14 54 20 54 28 Q50 34 46 29 Q42 38 36 31 Q30 40 24 31 Q18 38 14 29 Q10 34 6 28Z" fill="#3b1a12"/>
+              <path d="M30 18 L20 13 L26 19 L16 21 L30 23 L44 21 L34 19 L40 13Z" fill="#4f9a3c"/>
+            </symbol>
+
+            <!-- strawberry cut in half: red rim, pale inside, seeds -->
+            <symbol id="berry-half" viewBox="0 0 60 70">
+              <path d="M30 66 C12 54 4 40 6 26 C8 14 18 8 30 16 C42 8 52 14 54 26 C56 40 48 54 30 66Z" fill="#e0384f"/>
+              <path d="M30 22 C24 18 15 21 14 32 C13 44 22 54 30 60 C38 54 47 44 46 32 C45 21 36 18 30 22Z" fill="#ffd9e0"/>
+              <ellipse cx="30" cy="38" rx="4" ry="6" fill="#fff5f7"/>
+              <g fill="#e0384f">
+                <circle cx="22" cy="34" r="1"/><circle cx="38" cy="34" r="1"/>
+                <circle cx="20" cy="44" r="1"/><circle cx="40" cy="44" r="1"/>
+                <circle cx="26" cy="51" r="1"/><circle cx="34" cy="51" r="1"/>
+              </g>
+              <path d="M30 18 L20 13 L26 19 L16 21 L30 23 L44 21 L34 19 L40 13Z" fill="#4f9a3c"/>
+            </symbol>
+          </defs>
+        </svg>
+
+        <!-- chocolate-dipped strawberry, left -->
+        <svg class="fruit" style="left:-4px;top:8px;width:58px" viewBox="0 0 60 70"><use href="#berry-dipped"/></svg>
+
+        <!-- strawberry half, top left of the cake -->
+        <svg class="fruit" style="left:62px;top:-6px;width:40px" viewBox="0 0 60 70"><use href="#berry-half"/></svg>
+
+        <!-- chocolate-dipped strawberry, right -->
+        <svg class="fruit" style="left:262px;top:6px;width:58px" viewBox="0 0 60 70"><use href="#berry-dipped"/></svg>
+
+        <!-- strawberry half, right side -->
+        <svg class="fruit" style="left:234px;top:40px;width:38px" viewBox="0 0 60 70"><use href="#berry-half"/></svg>
+      </div>
+      <div class="center">
+        <button class="btn" id="blowBtn">Blow</button>
+      </div>
+      <div id="wish"></div>
+    </section>
+
+    <section>
+      <h2>A Letter for You</h2>
+      <div class="paper" id="letter"></div>
+      <div class="center">
+        <button class="btn" id="letterBtn">Read my letter</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>A Garden for Your 21st</h2>
+      <p class="caption">Every year deserves something blooming. Tap each flower to reveal every wish I made for you.</p>
+      <div class="garden" id="garden"></div>
+      <div class="note-panel">
+        <p class="flower-name" id="flowerName">Tap a flower to bloom it and read my wish for you.</p>
+        <div id="noteBoxes"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Look How You Grew Up</h2>
+      <p class="caption">From tiny to incredible, and still my favorite person.</p>
+      <div class="timeline">
+        <figure>
+          <img src="1.jpg" alt="age 1">
+          <figcaption>Age 1</figcaption>
+        </figure>
+        <figure>
+          <img src="2.jpg" alt="age 5">
+          <figcaption>Age 5</figcaption>
+        </figure>
+        <figure>
+          <img src="3.jpg" alt="age 10">
+          <figcaption>Age 10</figcaption>
+        </figure>
+        <figure>
+          <img src="4.jpg" alt="age 15">
+          <figcaption>Age 15</figcaption>
+        </figure>
+        <figure>
+          <img src="5.jpg" alt="age 20">
+          <figcaption>Now</figcaption>
+        </figure>
+      </div>
+      <p class="note">(Replace these with your own photos, and change the age labels to match.)</p>
+    </section>
+
+    <section>
+      <h2>Our Memories</h2>
+      <p class="caption">From tiny to incredible, and still my favorite person.</p>
+      <div class="gallery">
+        <img src="11.jpg" alt="memory 1">
+        <img src="22.jpg" alt="memory 2">
+        <img src="33.jpg" alt="memory 3">
+        <img src="44.jpg" alt="memory 4">
+      </div>
+      <p class="note">(Replace these with your own photos!)</p>
+    </section>
+
+    <div class="finale" id="finale">Love you always!</div>
+  </main>
+
+  <div id="lightbox"><img id="lightImg" alt=""></div>
+
+  <!-- Background music: put your song file next to this HTML, named music.mp3 -->
+  <audio id="bgm" loop preload="auto" src="Daniel.m4a"></audio>
+  <div class="player" id="player">
+  <button class="player-icon" id="musicToggle" title="Music">♪</button>
+  <div class="player-panel">
+    <div class="track-info">
+      <p class="track-title" id="trackTitle"></p>
+      <p class="track-artist" id="trackArtist"></p>
+    </div>
+    <button class="player-play" id="musicBtn" title="Play / pause">▶</button>
+  </div>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
